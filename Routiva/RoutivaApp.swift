@@ -9,9 +9,12 @@ import SwiftUI
 
 @main
 struct RoutivaApp: App {
+    @StateObject private var dataService = DataService.shared
+    
     var body: some Scene {
         WindowGroup {
             ContentView()
+                .environmentObject(dataService)
         }
     }
 }
