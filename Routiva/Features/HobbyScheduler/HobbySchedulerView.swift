@@ -236,13 +236,30 @@ struct AddHobbyView: View {
                                 .font(Theme.Typography.callout)
                                 .foregroundColor(Theme.textSecondary)
                             
-                            TextEditor(text: $notes)
-                                .font(Theme.Typography.body)
-                                .foregroundColor(Theme.textPrimary)
-                                .frame(height: 100)
-                                .padding(8)
-                                .background(Theme.cardBackground)
-                                .cornerRadius(Theme.CornerRadius.md)
+                            ZStack(alignment: .topLeading) {
+                                Theme.cardBackground
+                                    .cornerRadius(Theme.CornerRadius.md)
+                                
+                                if #available(iOS 16.0, *) {
+                                    TextEditor(text: $notes)
+                                        .font(Theme.Typography.body)
+                                        .foregroundColor(Theme.textPrimary)
+                                        .scrollContentBackground(.hidden)
+                                        .background(Color.clear)
+                                        .frame(height: 100)
+                                        .padding(8)
+                                } else {
+                                    TextEditor(text: $notes)
+                                        .font(Theme.Typography.body)
+                                        .foregroundColor(Theme.textPrimary)
+                                        .frame(height: 100)
+                                        .padding(8)
+                                        .onAppear {
+                                            UITextView.appearance().backgroundColor = .clear
+                                        }
+                                }
+                            }
+                            .frame(height: 100)
                         }
                         
                         Button(action: saveHobby) {
